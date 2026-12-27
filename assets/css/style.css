@@ -1,0 +1,546 @@
+/* MiniShop : styles ajoutés par-dessus Bootstrap.
+   Les couleurs viennent des variables Bootstrap, donc le thème sombre suit. */
+
+:root {
+    --shop-radius: 0.75rem;
+    --shop-shadow: 0 1px 3px rgba(15, 30, 60, 0.08);
+    --shop-shadow-hover: 0 10px 24px rgba(15, 30, 60, 0.14);
+    --shop-page: #f5f7fa;
+}
+
+[data-bs-theme="dark"] {
+    --shop-shadow: none;
+    --shop-shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.45);
+    --shop-page: #16191d;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: var(--shop-page);
+}
+
+main {
+    flex: 1;
+}
+
+/* Navigation */
+.site-nav {
+    background: var(--bs-body-bg);
+    border-bottom: 1px solid var(--bs-border-color);
+}
+
+.site-nav .navbar-brand {
+    font-weight: 700;
+}
+
+.site-nav .navbar-brand .bi {
+    color: var(--bs-primary);
+}
+
+/* Boutons à contour : texte plus lisible en thème sombre */
+[data-bs-theme="dark"] .btn-outline-primary {
+    --bs-btn-color: #6ea8fe;
+    --bs-btn-border-color: #6ea8fe;
+}
+
+[data-bs-theme="dark"] .btn-outline-secondary {
+    --bs-btn-color: #ced4da;
+    --bs-btn-border-color: #6c757d;
+}
+
+/* Titres */
+.page-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.section-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+/* Bandeau d'accueil */
+.hero {
+    background: #0a58ca;
+    color: #fff;
+    border-radius: var(--shop-radius);
+    padding: 2.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.hero h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    text-wrap: balance;
+}
+
+.hero-search {
+    display: flex;
+    gap: 0.5rem;
+    max-width: 640px;
+    margin-top: 1.5rem;
+}
+
+.hero-last {
+    margin: 0.75rem 0 0;
+    font-size: 0.9rem;
+}
+
+.hero-last a {
+    color: #fff;
+    font-weight: 600;
+}
+
+/* Cartes */
+.panel,
+.product-card {
+    border-radius: var(--shop-radius);
+    box-shadow: var(--shop-shadow);
+    overflow: hidden;
+}
+
+.product-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shop-shadow-hover);
+}
+
+.product-card .card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.product-visual {
+    display: grid;
+    place-items: center;
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    text-decoration: none;
+    font-size: 3.5rem;
+    color: var(--bs-primary-text-emphasis);
+    background: var(--bs-primary-bg-subtle);
+}
+
+.product-visual-lg {
+    aspect-ratio: 4 / 3;
+    font-size: 5rem;
+    border-radius: 0.5rem;
+}
+
+.price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--bs-link-color);
+    white-space: nowrap;
+}
+
+.price-lg {
+    font-size: 1.9rem;
+}
+
+/* Derniers produits consultés */
+.recent-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1rem;
+    color: inherit;
+    text-decoration: none;
+    background: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--shop-radius);
+}
+
+.recent-item:hover {
+    border-color: var(--bs-primary);
+}
+
+.recent-item .bi {
+    font-size: 1.5rem;
+    color: var(--bs-link-color);
+}
+
+.recent-item small {
+    display: block;
+    color: var(--bs-link-color);
+}
+
+/* Connexion et inscription */
+.auth-card {
+    max-width: 460px;
+    margin: 1.5rem auto;
+}
+
+.auth-card .card-body {
+    padding: 2rem;
+}
+
+/* Panier vide */
+.empty-state {
+    padding: 3.5rem 1rem;
+    text-align: center;
+}
+
+.empty-state .bi {
+    font-size: 3rem;
+    color: var(--bs-secondary-color);
+}
+
+.site-footer {
+    padding: 1.5rem 0;
+    text-align: center;
+    color: var(--bs-secondary-color);
+    background: var(--bs-body-bg);
+    border-top: 1px solid var(--bs-border-color);
+}
+
+@media (min-width: 768px) {
+    .product-buy {
+        border-left: 1px solid var(--bs-border-color);
+        padding-left: 1.5rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .hero {
+        padding: 1.5rem;
+    }
+
+    .hero h1 {
+        font-size: 1.5rem;
+    }
+
+    .hero-search {
+        flex-direction: column;
+    }
+}
+
+/* Photos des produits : fond blanc pour les photos détourées, dans les deux thèmes */
+.product-visual.has-photo,
+.gallery-stage,
+img.thumb {
+    background: #fff;
+}
+
+.product-visual img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.second-photo {
+    opacity: 0;
+    background: #fff;
+}
+
+.video-badge {
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.6rem;
+    font-size: 0.75rem;
+}
+
+.thumb {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    font-size: 1.4rem;
+    border-radius: 0.5rem;
+    color: var(--bs-primary-text-emphasis);
+    background: var(--bs-primary-bg-subtle);
+}
+
+.cart-product {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 600;
+    color: inherit;
+    text-decoration: none;
+}
+
+a.cart-product:hover {
+    color: var(--bs-link-color);
+}
+
+.cart-total td {
+    background: var(--bs-tertiary-bg);
+}
+
+/* Galerie de la page produit */
+.gallery-stage {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0.5rem;
+}
+
+.gallery-track {
+    display: flex;
+    height: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.gallery-track::-webkit-scrollbar {
+    display: none;
+}
+
+.gallery-slide {
+    flex: 0 0 100%;
+    height: 100%;
+    scroll-snap-align: start;
+}
+
+.gallery-slide img,
+.gallery-slide video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.gallery-slide video {
+    background: #000;
+}
+
+.gallery-nav {
+    position: absolute;
+    top: 50%;
+    width: 2.4rem;
+    height: 2.4rem;
+    margin-top: -1.2rem;
+    border: 0;
+    border-radius: 50%;
+    color: #fff;
+    background: rgba(15, 30, 60, 0.65);
+    transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.gallery-nav:hover {
+    background: rgba(15, 30, 60, 0.9);
+}
+
+.gallery-nav:disabled {
+    opacity: 0.25;
+}
+
+.gallery-nav.prev {
+    left: 0.6rem;
+}
+
+.gallery-nav.next {
+    right: 0.6rem;
+}
+
+.gallery-thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.gallery-thumbs button {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    overflow: hidden;
+    font-size: 1.5rem;
+    color: #fff;
+    background: #212529;
+    border: 2px solid var(--bs-border-color);
+    border-radius: 0.5rem;
+    transition: border-color 0.2s ease;
+}
+
+.gallery-thumbs button[aria-current="true"] {
+    border-color: var(--bs-primary);
+}
+
+.gallery-thumbs img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #fff;
+}
+
+/* Envoi des fichiers (admin) */
+.drop-zone {
+    position: relative;
+    padding: 1.25rem;
+    text-align: center;
+    border: 2px dashed var(--bs-border-color);
+    border-radius: 0.5rem;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.drop-zone.dragging {
+    border-color: var(--bs-primary);
+    background: var(--bs-primary-bg-subtle);
+}
+
+.drop-zone > .bi {
+    font-size: 1.8rem;
+    color: var(--bs-link-color);
+}
+
+.drop-zone .form-control {
+    max-width: 420px;
+    margin: 0.5rem auto;
+}
+
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+.media-grid:empty {
+    display: none;
+}
+
+.media-item {
+    overflow: hidden;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0.5rem;
+}
+
+.media-item img,
+.media-item video {
+    display: block;
+    width: 100%;
+    height: 110px;
+    object-fit: contain;
+    background: #fff;
+}
+
+.media-item video {
+    background: #000;
+}
+
+.media-item p {
+    margin: 0;
+    padding: 0.4rem 0.6rem;
+    overflow: hidden;
+    font-size: 0.8rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.media-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.4rem 0.5rem;
+}
+
+/* Bouton de thème : on montre seulement le thème vers lequel on va */
+[data-bs-theme="light"] .vers-clair,
+[data-bs-theme="dark"] .vers-sombre {
+    display: none;
+}
+
+/* Animations : courtes, et désactivées si l'utilisateur les refuse */
+@media (hover: hover) {
+    .product-card:hover .second-photo {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    ::view-transition-group(*) {
+        animation-duration: 0.28s;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation-duration: 0.2s;
+    }
+
+    .site-nav {
+        view-transition-name: navigation;
+    }
+
+    /* Changement de thème : cercle dessiné par app.js, sans autre effet */
+    .theme-change .site-nav,
+    .theme-change [style*="view-transition-name"] {
+        view-transition-name: none !important;
+    }
+
+    .theme-change::view-transition-old(root),
+    .theme-change::view-transition-new(root) {
+        animation: none;
+        mix-blend-mode: normal;
+    }
+
+    .product-card {
+        animation: apparition 0.35s ease-out backwards;
+        animation-delay: calc(var(--i, 0) * 35ms);
+    }
+
+    .alert {
+        animation: apparition 0.3s ease-out;
+    }
+
+    .btn {
+        transition: color 0.15s, background-color 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .btn:active {
+        transform: scale(0.97);
+    }
+
+    .cart-bump {
+        animation: rebond 0.4s ease-out;
+    }
+}
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+
+@keyframes rebond {
+    40% {
+        transform: scale(1.12);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+
+    .product-card {
+        transition: none;
+    }
+
+    .product-card:hover {
+        transform: none;
+    }
+}

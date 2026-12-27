@@ -1,0 +1,6 @@
+# Fichiers du projet qui ne doivent pas être lus depuis le navigateur.
+Options -Indexes
+<FilesMatch "(\.(sql|md|log|zip)|^\.git.*)$">
+    Require all denied
+</FilesMatch>
+RedirectMatch 404 "/\.git(/|$)"

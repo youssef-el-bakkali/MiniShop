@@ -1,0 +1,14 @@
+# Système et éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Fichiers locaux
+.env
+*.log
+*.zip
+
+# Photos et vidéos envoyées depuis le site
+uploads/produits/*
+!uploads/produits/.gitkeep
