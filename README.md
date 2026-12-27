@@ -2,6 +2,20 @@
 
 Application web de gestion de boutique en ligne réalisée en PHP 8 natif et MySQL (avec PDO), sans utilisation de framework.
 
+## Captures d'écran
+
+**Catalogue**
+![Catalogue des produits](docs/captures/catalogue.png)
+
+**Page produit**
+![Page d'un produit](docs/captures/produit.png)
+
+**Panier en thème sombre**
+![Panier en thème sombre](docs/captures/panier-sombre.png)
+
+**Gestion des produits (admin)**
+![Gestion des produits](docs/captures/admin.png)
+
 ## Installation et configuration
 
 1. Placer le dossier `MiniShop` dans le répertoire `htdocs` (XAMPP) ou `www` (WAMP).
@@ -38,5 +52,6 @@ Deux comptes sont déjà créés dans la base de données pour tester l'applicat
 - `functions/` : fonctions métiers (`auth.php`, `produits.php`, `panier.php`, `medias.php`) et fonctions communes (`helpers.php`).
 - `assets/` : feuille de style (`css/style.css`), en complément de Bootstrap, et animations légères (`js/app.js`).
 - `uploads/produits/` : photos et vidéos envoyées par l'admin (non versionnées). Ce dossier doit être accessible en écriture.
+- `docs/captures/` : captures d'écran du README.
 - `includes/` : éléments communs de mise en page (`header.php`, `footer.php`).
 - Racine : pages principales (`index.php`, `produit.php`, `panier.php`, `admin_produits.php`, `login.php`, `register.php`, `logout.php`) et script SQL (`minishop.sql`).
